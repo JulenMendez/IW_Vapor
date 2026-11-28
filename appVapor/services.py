@@ -1,6 +1,6 @@
-from .models import Tag, Dev, Game
+from .models import Tag, Dev, Game, User
 from django.shortcuts import get_object_or_404, get_list_or_404
-import random
+import random, string
 
 
 
@@ -85,3 +85,30 @@ def search_games_by_title(title:str):
 def get_game_by_title(game_title_ulr:str):
     game_title = Game.name_from_url(game_title_ulr)
     return get_object_or_404(Game, title__iexact=game_title)
+
+
+
+
+
+
+def create_new_user(username:str, password:str) -> bool:
+    return True
+    if len(username) < 3: return False
+    if len(password) < 8: return False
+
+    if not any(c in string.ascii_lowercase for c in password): return False
+    if not any(c in string.ascii_uppercase for c in password): return False
+    if not any(c in string.digits for c in password): return False
+    if not any(c in "_-¡!?¿@#$%&" for c in password): return False
+
+    permitted_characters:str = string.ascii_letters + string.digits + "_-¡!?¿@#$%&"
+    if not all(c in permitted_characters for c in username): return False
+    if not all(c in permitted_characters for c in password): return False
+
+    user = User.objects.filter(username=username)[0]
+    if user == None: return False
+
+    newUser:User = User.objects.create(username=username, password=password)
+    newUser.save()
+
+    return True

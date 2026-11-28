@@ -10,7 +10,9 @@ urlpatterns =  [
     path('search', views.search, name='search'),
     path('games/<str:game_name>', views.game, name='game'),
     path('ajax/search-preview', views.ajax_search_preview, name='ajax_search_preview'),
-    path('qtip/game-desc/<str:game_name>', views.qtip_game_desc, name='qtip_game_desc')
+    path('qtip/game-desc/<str:game_name>', views.qtip_game_desc, name='qtip_game_desc'),    
+    path('create-user', views.create_user, name='create_user'),
+    path('new-user', views.new_user, name='new_user')
    
 ]
 
