@@ -9,7 +9,6 @@ function _initCarousel() {
     var carousel = $(".carousel");
     
     var firstImage = carousel.children(".carousel-slide").filter(":first");
-    console.log(firstImage);
     firstImage.addClass("visible");
     carousel.css("height", firstImage.offsetHeight + "px");
     
@@ -21,7 +20,6 @@ function _initCarousel() {
 function moveCarousel(direction) {
     var images = $(".carousel > .carousel-slide");
     var active = images.index(images.filter(".visible"));
-    console.log(active);
 
     var nextImg;
 
@@ -29,16 +27,13 @@ function moveCarousel(direction) {
         if (active == 0) return;
         
         var newActive = active - 1;
-        console.log(newActive);
         nextImg = $(images.get(newActive));
     } 
     else if (direction == "next") {
         if (active + 1 == images.length) return;
         
         var newActive = active + 1;
-        console.log(newActive);
         nextImg = $(images.get(newActive));
-        console.log(nextImg)
     }
     else return;
 

@@ -6,7 +6,7 @@ $(document).ready(function() {
             $.ajax({
                 type: "GET",
                 async: true,
-                url: "ajax/search-preview",
+                url: "/ajax/search-preview",
                 data: {name: $(this).val()},
                 success: successFunc
             });
