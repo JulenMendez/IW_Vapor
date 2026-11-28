@@ -449,3 +449,119 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     align-items: center;
 
 }
+
+
+
+/* ///////////////////////////////////////////// */
+
+.bodyCrearUser{
+    background-color: #202125;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* centra en horizontal */
+    align-items: center;     /* centra en vertical */
+}
+
+.crearUser {
+    box-sizing: border-box;
+    width: 700px;
+    max-width: 100%;
+    padding: 24px;
+    background-color: #202125;
+}
+
+.logoSteam {
+    margin-bottom: 40px;
+}
+
+.logoSteam img {
+    display: block;
+}
+
+.accountName, .accountPassword {
+    margin-bottom: 18px;
+}
+
+.accountData {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8f98a0;
+}
+
+
+.accountName input, .accountPassword input {
+    display: block;
+    box-sizing: border-box;
+    width: 74%;
+    height: 42px;
+    border: none;
+    border-radius: 3px;
+    outline: none;
+    font-size: 16px;
+    color: #fff;
+}
+
+.accountName input, .accountPassword input{
+    background: #32353c;
+    margin-right: 10px;
+}
+
+
+.inputMensaje{
+    display: flex;
+}
+
+.textoError{
+    display: block;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 300;
+    color: #8f98a0;
+}
+
+.create {
+    display: flex;
+    justify-content: center;
+}
+
+.create button {
+    width: 48%;
+    height: 52px;
+}
+
+
+
+
+.uCreated{
+    box-sizing: border-box;
+    width: 700px;
+    max-width: 100%;
+    padding: 24px;
+    background-color: #202125;
+}
+
+.uCreated1 p{
+    display: block;
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8f98a0;
+    
+}
+
+.uCreated2 p{
+    display: block;
+    margin-bottom: 40px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #8f98a0;
+}
+
+.uCreated3 button {
+    width: 60%;
+    height: 52px;
+    font-weight: 600;
+}
