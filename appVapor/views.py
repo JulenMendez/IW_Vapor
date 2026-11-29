@@ -1,6 +1,6 @@
-from django.shortcuts import render
-from django.http import HttpRequest, QueryDict, HttpResponse
-from . import services, models
+from django.shortcuts import render, redirect
+from django.http import HttpRequest, QueryDict, HttpResponse, Http404
+from . import services, models, forms
 
 # Create your views here.
 
@@ -59,6 +59,9 @@ def game(request:HttpRequest, game_name:str):
 
     if not isinstance(context["game"], models.Game):
         return HttpResponse(context["game"])
+
+    context["form"] = forms.FormComentario()
+
     
     return render(request, 'shop/store_main.html', context)
 
@@ -91,6 +94,9 @@ def create_user(request:HttpRequest):
 
 
 def new_user(request:HttpRequest):
+    if request.method != "POST":
+        raise Http404()
+
     username:str = request.POST.get("accountName", "")
     password:str = request.POST.get("accountPassword", "")
 
@@ -108,3 +114,20 @@ def new_user(request:HttpRequest):
         return render(request, 'createUser.html', {"invalid_user": True})
 
 
+
+def create_comment(request:HttpRequest):
+    if request.method != "POST":
+        raise Http404()
+
+    form = forms.FormComentario(request.POST)
+    
+
+    if not form.is_valid():
+        return redirect(request.META["HTTP_REFERER"])
+    
+    game_url = request.POST.get("game_url", "")
+    result:bool = services.create_comment(form.cleaned_data, game_url)
+
+    return redirect(request.META["HTTP_REFERER"])
+
+    

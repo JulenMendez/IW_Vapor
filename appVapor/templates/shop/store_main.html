@@ -104,34 +104,24 @@
 
 
         <div class="comentario">
-            <div class="usuario">
-                <div class="fotoU">
-                    {%with "images/userIcon/"|add:".jpg" as image_static%}
-                            <img src={% static image_static %} alt="banner img" class="smallImageStoreGame">
-                    {%endwith%}
-                </div>
-                <div class="infoUsuario">
-                    <!-- Poner un nombre de usuario -->
-                    <p class="fuenteU1">Tu nombre</p> 
-                    <!-- Poner la cantidad de reseñas. Siempre va a ser reseñas con S, incluso si es 1 -->
-                </div>
-            </div>
             <div class="resenya">
-                <form>
+                <form action="{% url 'create_comment' %}" method="post">
+                    {% csrf_token %}
                     {{form}}
-                    <input type="submit" value="Submit">
+                    <input type="hidden" name="game_url" value="{{ game.get_url_name }}">
+                    <div class="botonEnviar">
+                        <button type="submit" class="btn btn-secondary btn-lg">ENVIAR</button>
+                    </div>
                 </form>
             </div>
-            <div class="botonEnviar">
-                <button type="submit" class="btn btn-secondary btn-lg">ENVIAR</button>
-            </div>
+
         </div>
 
-        {% for coment in comentsList %}
+        {% for comment in game.get_commentsList %}
             <div class="comentario">
                 <div class="usuario">
                     <div class="fotoU">
-                        {%with "images/userIcon/"|add:".jpg" as image_static%}
+                        {%with "images/userIcon.png" as image_static%}
                             <img src={% static image_static %} alt="banner img" class="smallImageStoreGame">
                         {%endwith%}
                     </div>
@@ -139,7 +129,7 @@
                         <!-- Poner un nombre de usuario -->
                         <p class="fuenteU1">{{comment.user.username}}</p> 
                         <!-- Poner la cantidad de reseñas. Siempre va a ser reseñas con S, incluso si es 1 -->
-                        <p class="fuenteU2">{{comment.user.getComentCount}}</p>
+                        <p class="fuenteU2">{{comment.user.get_comment_count}} comentarios subidos</p>
                     </div>
                 </div>
                 <div class="resenya">
@@ -148,7 +138,7 @@
                             <!-- Poner si es Recomendado o No recomendado -->
                             <p class="fuenteR1">{{comment.recomended}}</p>
                             <!-- Poner la cantidad de horas. Registradas siempre lleva S incluso si es solo 1 hora -->
-                            <p class="fuenteR2">{{comment.hours}}</p>
+                            <p class="fuenteR2">{{comment.hours_played}} horas jugadas</p>
                         </div>
                     </div>
                     <div class="texto">
