@@ -85,4 +85,28 @@ def qtip_game_desc(request:HttpRequest, game_name:str):
     return HttpResponse(game_desc)
 
 
+def create_user(request:HttpRequest):
+    return render(request, 'createUSer.html')
+
+
+
+def new_user(request:HttpRequest):
+    username:str = request.POST.get("accountName", "")
+    password:str = request.POST.get("accountPassword", "")
+
+    if (not username or not password):
+        return render(request, 'createUser.html', {"invalid_user": True})
+
+    result:bool = services.create_new_user(username, password)
+
+    #Si nuevo usuario correcto
+    if (result):
+        return render(request, 'userCreated.html')
+
+    #si nuevo usuario invalido
+    else:
+        return render(request, 'createUser.html', {"invalid_user": True})
+
+
+
 

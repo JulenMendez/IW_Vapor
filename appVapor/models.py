@@ -104,3 +104,25 @@ class Game(models.Model):
         return result
 
 
+
+
+class User(models.Model):
+    username = models.CharField(max_length=25)
+    password = models.CharField(max_length=25)
+
+    def __str__(self):
+        return self.username
+
+    def comment_count(self) -> int:
+        return Comment.objects.filter(user__pk=self.pk).count()
+
+
+
+class Comment(models.Model):
+    user = models.ForeignKey(User, models.CASCADE)
+    game = models.ForeignKey(Game, models.CASCADE)
+
+    recomended = models.CharField(max_length=15)
+    text = models.TextField()
+    hours_played = models.PositiveIntegerField()
+    date = models.DateField()
