@@ -404,6 +404,11 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
     font: bold;
     font-size: 80%;
 }
+.resenya label form {
+    color: #f5acde;
+    font-weight: 700;
+    display: block;
+}
 
 .fuenteC{
     color: #b2b3b3;
@@ -411,8 +416,11 @@ input[type="search"]::-webkit-search-results-decoration { display: none; }
 }
 
 .fotoU img{
-    border: 4px solid #959494
+    border: 4px solid #959494;
+    height: 50px;
+    width: 50px;
 }
+
 
 .botonesReseña{
     margin-bottom: 10px;
