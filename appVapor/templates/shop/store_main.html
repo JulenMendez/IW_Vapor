@@ -98,4 +98,46 @@
              <!-- La descripción del juego. OTRA VEZ -->
         </div>
 
+        <div>
+            <h3 class="description"> Comentarios </h3>
+        </div>
+
+
+        {% for coment in comentsList %}
+            <div class="comentario">
+                <div class="usuario">
+                    <div class="fotoU">
+                        {%with "images/userIcon/"|add:".jpg" as image_static%}
+                            <img src={% static image_static %} alt="banner img" class="smallImageStoreGame">
+                        {%endwith%}
+                    </div>
+                    <div class="infoUsuario">
+                        <!-- Poner un nombre de usuario -->
+                        <p class="fuenteU1">{{comment.user.username}}</p> 
+                        <!-- Poner la cantidad de reseñas. Siempre va a ser reseñas con S, incluso si es 1 -->
+                        <p class="fuenteU2">{{comment.user.getComentCount}}</p>
+                    </div>
+                </div>
+                <div class="resenya">
+                    <div class="recomendacion">
+                        <div class="infoRecom">
+                            <!-- Poner si es Recomendado o No recomendado -->
+                            <p class="fuenteR1">{{comment.recomended}}</p>
+                            <!-- Poner la cantidad de horas. Registradas siempre lleva S incluso si es solo 1 hora -->
+                            <p class="fuenteR2">{{comment.hours}}</p>
+                        </div>
+                    </div>
+                    <div class="texto">
+                        <div>
+                            <!-- Poner el día y el mes -->
+                            <p class="fuenteT">{{comment.date}}</p>
+                        </div>
+                        <div class="fuenteC">
+                            <!-- Poner el texto que queráis -->
+                            <p>{{comment.text}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {%endfor%}
 {%endblock pageBody%}
