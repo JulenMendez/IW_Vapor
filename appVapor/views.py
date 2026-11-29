@@ -108,5 +108,3 @@ def new_user(request:HttpRequest):
         return render(request, 'createUser.html', {"invalid_user": True})
 
 
-
-

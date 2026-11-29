@@ -103,6 +103,30 @@
         </div>
 
 
+        <div class="comentario">
+            <div class="usuario">
+                <div class="fotoU">
+                    {%with "images/userIcon/"|add:".jpg" as image_static%}
+                            <img src={% static image_static %} alt="banner img" class="smallImageStoreGame">
+                    {%endwith%}
+                </div>
+                <div class="infoUsuario">
+                    <!-- Poner un nombre de usuario -->
+                    <p class="fuenteU1">Tu nombre</p> 
+                    <!-- Poner la cantidad de reseñas. Siempre va a ser reseñas con S, incluso si es 1 -->
+                </div>
+            </div>
+            <div class="resenya">
+                <form>
+                    {{form}}
+                    <input type="submit" value="Submit">
+                </form>
+            </div>
+            <div class="botonEnviar">
+                <button type="submit" class="btn btn-secondary btn-lg">ENVIAR</button>
+            </div>
+        </div>
+
         {% for coment in comentsList %}
             <div class="comentario">
                 <div class="usuario">
